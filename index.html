@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PediCare</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--primary:#0777cc;--accent:#1ba050;--bg:#f6fbff}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);margin:0;color:#123}
+.container{max-width:900px;margin:0 auto;padding:18px}
+.header{display:flex;align-items:center;gap:12px;padding:12px}
+.logo{width:64px;height:64px;border-radius:12px}
+h1{margin:0;color:var(--primary);font-size:20px}
+.card{background:#fff;padding:14px;border-radius:12px;box-shadow:0 3px 10px rgba(0,0,0,0.06);margin-top:12px}
+input{width:100%;padding:10px;border-radius:8px;border:1px solid #ddd;margin-top:8px}
+.btn{display:inline-block;padding:10px 14px;border-radius:10px;border:none;cursor:pointer;margin-top:10px}
+.btn-primary{background:var(--primary);color:#fff}
+.small{font-size:13px;color:#666}
+.list{list-style:none;padding:0;margin:0}
+.list li{padding:10px;background:#fff;margin-bottom:8px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,0.04);cursor:pointer}
+</style>
+</head><body>
+<div class="container">
+  <div class="header"><img class="logo" src="icons/icon-192.png"><div><h1>PediCare</h1><div class="small">Pertolongan Pertama Anak (3–5 tahun)</div></div></div>
+  <div id="register" class="card">
+    <h3>Registrasi</h3>
+    <input id="email" placeholder="Email">
+    <input id="phone" placeholder="Nomor HP">
+    <input id="pin" placeholder="PIN (simulasi)">
+    <input id="name" placeholder="Nama">
+    <div style="display:flex;gap:8px"><input id="age" placeholder="Umur" style="width:30%"><input id="dob" placeholder="Tanggal Lahir (YYYY-MM-DD)" style="width:70%"></div>
+    <div style="display:flex;gap:8px"><input id="height" placeholder="Tinggi (cm)" style="width:50%"><input id="weight" placeholder="Berat (kg)" style="width:50%"></div>
+    <button class="btn btn-primary" onclick="doRegister()">Daftar</button>
+    <div class="small">Data disimpan secara lokal di perangkat (localStorage).</div>
+  </div>
+
+  <div id="home" class="card" style="display:none">
+    <h3>Halo, <span id="uname"></span></h3>
+    <div class="small">Pilih menu:</div>
+    <div style="margin-top:10px"><button class="btn" onclick="show('guides')">📘 Panduan Cepat</button><button class="btn" onclick="show('sos')">📞 SOS</button><button class="btn" onclick="show('videos')">🎥 Video</button><button class="btn" onclick="show('quiz')">🧩 Latihan</button><button class="btn" onclick="logout()">Keluar</button></div>
+    <div id="guides" style="display:none;margin-top:12px"></div>
+    <div id="sos" style="display:none;margin-top:12px"><h4>SOS</h4><button class="btn btn-primary" onclick="callEmergency()">📞 Panggil 112</button><button class="btn" onclick="sendLocation()">📍 Kirim Lokasi via WA</button></div>
+    <div id="videos" style="display:none;margin-top:12px"></div>
+    <div id="quiz" style="display:none;margin-top:12px"></div>
+    <div id="detail" style="display:none;margin-top:12px"></div>
+  </div>
+</div>
+
+<script>
+const KEY_USER='pedicare_user', KEY_DATA='pedicare_data';
+async function ensureData(){ if(!localStorage.getItem(KEY_DATA)){ const res=await fetch('data.json'); const d=await res.json(); localStorage.setItem(KEY_DATA', JSON.stringify(d)); } }
+ensureData().catch(()=>{});
+
+function doRegister(){
+  const u={email:document.getElementById('email').value, phone:document.getElementById('phone').value, pin:document.getElementById('pin').value, name:document.getElementById('name').value, age:document.getElementById('age').value, dob:document.getElementById('dob').value, height:document.getElementById('height').value, weight:document.getElementById('weight').value};
+  if(!u.email||!u.phone){ alert('Email dan nomor HP wajib'); return; }
+  localStorage.setItem(KEY_USER, JSON.stringify(u));
+  loadHome();
+}
+
+function loadHome(){ const u=JSON.parse(localStorage.getItem(KEY_USER)); if(!u) return; document.getElementById('register').style.display='none'; document.getElementById('home').style.display='block'; document.getElementById('uname').textContent=u.name||'Orang Tua'; show('guides'); populateGuides(); populateVideos(); setupQuiz(); }
+
+function logout(){ localStorage.removeItem(KEY_USER); document.getElementById('home').style.display='none'; document.getElementById('register').style.display='block'; }
+
+function show(id){ ['guides','sos','videos','quiz'].forEach(k=>document.getElementById(k).style.display='none'); document.getElementById('detail').style.display='none'; document.getElementById(id).style.display='block'; }
+
+async function populateGuides(){ const arr=JSON.parse(await (await fetch('data.json')).json? await (await fetch('data.json')).json() : localStorage.getItem(KEY_DATA)); const container=document.getElementById('guides'); container.innerHTML='<h4>Panduan Cepat</h4><ul class="list" id="glist"></ul>'; const ul=document.getElementById('glist'); const data = JSON.parse(localStorage.getItem(KEY_DATA) || '[]'); data.forEach(it=>{ const li=document.createElement('li'); li.innerHTML='<strong>'+it.title+'</strong><div class="small">'+it.definition+'</div>'; li.onclick=()=> showDetail(it.id); ul.appendChild(li); }); }
+
+function showDetail(id){ const data = JSON.parse(localStorage.getItem(KEY_DATA)); const it=data.find(x=>x.id===id); const d=document.getElementById('detail'); d.style.display='block'; d.innerHTML='<h4>'+it.title+'</h4><p><strong>Definisi:</strong> '+it.definition+'</p><p><strong>Tanda:</strong> '+it.signs.join(', ')+'</p><ol>'+it.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><p><a href="'+it.video+'" target="_blank">▶️ Tonton Video</a></p><p><button class="btn" onclick="window.scrollTo({top:0,behavior:\'smooth\'})">Kembali</button></p>'; window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); }
+
+function populateVideos(){ const data = JSON.parse(localStorage.getItem(KEY_DATA)); const c=document.getElementById('videos'); c.innerHTML='<h4>Video Edukasi</h4><ul class="list">'+data.map(it=>'<li><strong>'+it.title+'</strong><div class="small">'+it.definition+'</div><div style="margin-top:6px"><a href="'+it.video+'" target="_blank">Tonton</a></div></li>').join('')+'</ul>'; }
+
+function callEmergency(){ window.location.href='tel:112'; }
+function sendLocation(){ if(!navigator.geolocation){ alert('Tidak mendukung geolocation'); return; } navigator.geolocation.getCurrentPosition(pos=>{ const url='https://maps.google.com/?q='+pos.coords.latitude+','+pos.coords.longitude; const text=encodeURIComponent('Butuh bantuan, lokasi: '+url); window.open('https://wa.me/?text='+text,'_blank'); }, err=> alert('Gagal dapat lokasi: '+err.message)); }
+
+// quiz
+function setupQuiz(){ const q=[{q:'Langkah pertama pada luka terbuka?', opts:['Cuci tangan lalu bersihkan','Oles odol','Biarkan'], a:0},{q:'Berapa lama kompres luka bakar grade1?', opts:['5 menit','20 menit','1 menit'], a:1}]; const c=document.getElementById('quiz'); c.innerHTML='<h4>Latihan</h4><div id="qa"></div><div id="res" class="small"></div>'; renderQuiz(0,0,q); }
+function renderQuiz(idx,score,q){ const area=document.getElementById('qa'); if(idx>=q.length){ document.getElementById('res').textContent='Skor: '+score+'/'+q.length; return; } const cur=q[idx]; area.innerHTML='<div class="quiz-q"><strong>Q'+(idx+1)+'.</strong> '+cur.q+'</div>'+cur.opts.map((o,i)=>'<div style="margin-top:8px"><button class="btn" onclick="ans('+idx+','+i+','+score+')">'+o+'</button></div>').join(''); window.currentQuiz=q; }
+function ans(idx,opt,score){ const q=window.currentQuiz; if(opt===q[idx].a) score++; renderQuiz(idx+1,score,q); }
+
+// on load
+window.addEventListener('load', ()=>{ if(localStorage.getItem(KEY_USER)) loadHome(); else { const d=JSON.parse(localStorage.getItem(KEY_DATA)||'null'); if(!d){ fetch('data.json').then(r=>r.json()).then(j=>localStorage.setItem(KEY_DATA, JSON.stringify(j))).catch(()=>{}); } } });
+</script>
+</body></html>

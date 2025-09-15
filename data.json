@@ -1,0 +1,146 @@
+[
+  {
+    "id": "kepala_benjol",
+    "title": "Kepala Benjol",
+    "definition": "Benjolan akibat benturan pada kepala.",
+    "signs": [
+      "Benjolan",
+      "Nyeri",
+      "Kemerahan",
+      "Perubahan kesadaran"
+    ],
+    "steps": [
+      "Kompres es 10-15 menit",
+      "Berikan obat pereda nyeri sesuai anjuran",
+      "Istirahat & pantau 24-48 jam",
+      "Segera ke fasilitas kesehatan bila muntah/kehilangan kesadaran"
+    ],
+    "video": "https://www.youtube.com/watch?v=example_kepala"
+  },
+  {
+    "id": "luka",
+    "title": "Luka (Tersayat/Terjatuh)",
+    "definition": "Kerusakan pada kulit akibat trauma.",
+    "signs": [
+      "Pendarahan",
+      "Nyeri",
+      "Pembengkakan"
+    ],
+    "steps": [
+      "Cuci tangan",
+      "Bersihkan luka dengan air mengalir",
+      "Tutup dengan perban steril"
+    ],
+    "video": "https://youtu.be/PAMZfCHulJk?si=wDIn7SZlV_QgOQho"
+  },
+  {
+    "id": "tersedak",
+    "title": "Tersedak",
+    "definition": "Benda asing menyumbat saluran napas.",
+    "signs": [
+      "Batuk",
+      "Kesulitan bernapas",
+      "Memegang leher"
+    ],
+    "steps": [
+      "Tanya korban untuk batuk",
+      "5 tepukan punggung",
+      "Heimlich sesuai usia",
+      "Panggil ambulans jika gagal"
+    ],
+    "video": "https://youtu.be/FNSJ4NiRyFI?si=G6Z3DYVbeu7VBjW4"
+  },
+  {
+    "id": "tenggelam",
+    "title": "Tenggelam",
+    "definition": "Masuknya cairan ke saluran napas.",
+    "signs": [
+      "Panik",
+      "Batuk/tersedak",
+      "Kulit pucat"
+    ],
+    "steps": [
+      "Pindahkan ke tempat aman",
+      "Periksa napas",
+      "Buka jalan napas dan keluarkan cairan",
+      "Lakukan kompresi jika perlu"
+    ],
+    "video": "https://youtu.be/7lRaNzWumB4?si=JpYN-bcrq1nw8KKP"
+  },
+  {
+    "id": "keracunan",
+    "title": "Keracunan",
+    "definition": "Konsumsi zat berbahaya.",
+    "signs": [
+      "Muntah",
+      "Diare",
+      "Nyeri perut"
+    ],
+    "steps": [
+      "Jangan paksa muntah",
+      "Identifikasi zat & bawa kemasan ke IGD",
+      "Segera ke fasilitas kesehatan"
+    ],
+    "video": "https://youtu.be/4wwtaMRc3Zs?si=oReOiez_e7dEoh7e"
+  },
+  {
+    "id": "luka_bakar",
+    "title": "Luka Bakar Grade 1",
+    "definition": "Luka bakar dangkal (epidermis).",
+    "signs": [
+      "Kemerahan",
+      "Nyeri"
+    ],
+    "steps": [
+      "Aliri air 20 menit",
+      "Jangan gunakan es langsung",
+      "Oles salep jika dianjurkan"
+    ],
+    "video": "https://youtu.be/1ZRWfJJkxWs?si=NTDgBgU9d1csMTPx"
+  },
+  {
+    "id": "mimisan",
+    "title": "Mimisan",
+    "definition": "Perdarahan dari rongga hidung.",
+    "signs": [
+      "Keluar darah dari hidung"
+    ],
+    "steps": [
+      "Duduk condongkan kepala ke depan",
+      "Tekan hidung 10-15 menit",
+      "Kompres dingin"
+    ],
+    "video": "https://youtu.be/RLVmFdFDZQ8?si=OFXvCi6LMNbXBrD5"
+  },
+  {
+    "id": "keseleo",
+    "title": "Keseleo (Sprain)",
+    "definition": "Cedera ligamen.",
+    "signs": [
+      "Nyeri",
+      "Pembengkakan"
+    ],
+    "steps": [
+      "Rest",
+      "Ice",
+      "Compression",
+      "Elevation"
+    ],
+    "video": "https://youtu.be/7mFrgNNFtz4?si=twoabpU2QaSSThhb"
+  },
+  {
+    "id": "demam",
+    "title": "Demam",
+    "definition": "Kenaikan suhu tubuh >37.5°C.",
+    "signs": [
+      "Suhu tinggi",
+      "Lemas"
+    ],
+    "steps": [
+      "Beri cairan",
+      "Kompres hangat",
+      "Segera ke dokter bila ekstrem"
+    ],
+    "video": "https://youtu.be/HglD41N_0Nw?si=6vbtfwVw0NaVvDJ0"
+  }
+]

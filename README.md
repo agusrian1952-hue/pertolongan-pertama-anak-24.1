@@ -1,0 +1,1 @@
+PediCare v2 — PWA with registration, dashboard, guides, SOS, videos, and quiz. Upload all files to GitHub repo root and enable GitHub Pages (main / root).
